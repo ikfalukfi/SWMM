@@ -37,7 +37,7 @@ jobs:
           pyinstaller --noconfirm --windowed --name SWMMStudio `
             --add-binary "lib\swmm5.dll;lib" --add-binary "lib\vcomp140.dll;lib" `
             --add-data "help;help" `
-            --collect-submodules swmmstudio --collect-data ezdxf --collect-all ifcopenshell `
+            --collect-submodules swmmstudio --collect-data ezdxf --collect-all ifcopenshell --collect-all pypdfium2 `
             run_swmmstudio.py
           Copy-Item README.md, PANDUAN_CAD_INPUT.md dist\SWMMStudio\ -ErrorAction SilentlyContinue
           Compress-Archive -Path dist\SWMMStudio\* -DestinationPath ..\SWMMStudio-windows.zip
